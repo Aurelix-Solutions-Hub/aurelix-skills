@@ -74,7 +74,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 - `aurelix/instagram-reels-transcripts`: $0.012 per audio minute ($12.00 per 1,000); $0.003 per reel checked; $0.003 start charge per run
 - `aurelix/podcast-transcript-audio-to-text`: $0.0045 per audio minute ($4.50 per 1,000); $0.003 start charge per run
 - `aurelix/tiktok-transcript-scraper`: $0.0005 per video ($0.50 per 1,000); $0.0003 per profile checked; $0.00012 per video checked; $0.0007 start charge per run
-- `aurelix/youtube-transcript-scraper`: $0.0009 per video ($0.90 per 1,000); $0.20 per residential retry; $0.0001 per long video hour; $0.01 start charge per run; a price change is announced; read the current price first
+- `aurelix/youtube-transcript-scraper`: $0.0009 per video ($0.90 per 1,000); $0.0001 per long video hour; $0.01 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`; a price change is announced; read the current price first
 
 ## Output fields
 

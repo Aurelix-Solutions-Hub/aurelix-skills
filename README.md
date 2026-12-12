@@ -48,9 +48,18 @@ Or copy a folder from `skills/` into your agent's skills directory (for example 
 
 The skills never ask for a token in a prompt or a file.
 
-## Data
+## Data, legal basis and opt-out
 
-The Actors read only public pages a logged-out visitor can see. No login, no CAPTCHA solving, robots.txt obeyed. Data goes from the source to your Apify account; the skills themselves send nothing anywhere.
+**Where the data comes from.** The Actors read only public pages a logged-out visitor can see, with no login, and robots.txt is obeyed. Some Actors return named people's business contact details (names, job titles, business emails and phone numbers). That data comes from:
+- businesses' own public websites (contact, team and about pages);
+- public business listings such as Google Maps and Yellow Pages;
+- official public registers: USPTO trademark filings, the FMCSA carrier register, the NPPES/NPI provider registry, UK Companies House, building-permit and licence registers, and WARN notices.
+
+**Legal basis.** Aurelix processes this data on the basis of legitimate interests (GDPR / UK GDPR Art. 6(1)(f); PIPEDA in Canada) in making business contact information that a person or business has published, or that a public register publishes, findable for business-to-business purposes. No sensitive categories are collected. Aurelix keeps no copy of results: each run's output goes only to the Apify account of the user who ran it. That user needs their own lawful basis for using the data and must follow anti-spam rules (CAN-SPAM, CASL, GDPR/PECR).
+
+**How a listed person opts out.** Email **aurelix_solutions@outlook.com** with the name, email address or website domain to remove. It is added to a suppression list that every Aurelix Actor returning contact details checks on every run, so it no longer appears in any future results. We confirm within 30 days.
+
+The skills themselves send nothing anywhere: data goes from the source to the user's Apify account.
 
 ## License
 

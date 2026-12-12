@@ -114,7 +114,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 - `aurelix/multi-job-board-scraper`: $0.0015 per job ($1.50 per 1,000); $0.004 start charge per run
 - `aurelix/naukri-jobs-scraper`: $0.00015 per job ($0.15 per 1,000); $0.0025 per job result with details; $0.003 per results page; $0.015 start charge per run
 - `aurelix/remote-jobs-scraper`: $0.0009 per job ($0.90 per 1,000); $0.006 start charge per run
-- `aurelix/wellfound-jobs-scraper`: $0.0005 per job ($0.50 per 1,000); $0.0004 per empty page; $0.004 per residential request; $0.003 start charge per run
+- `aurelix/wellfound-jobs-scraper`: $0.0005 per job ($0.50 per 1,000); $0.0004 per empty page; $0.003 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
 - `aurelix/workday-jobs-scraper`: $0.0015 per job ($1.50 per 1,000); $0.02 start charge per run
 
 ## Output fields

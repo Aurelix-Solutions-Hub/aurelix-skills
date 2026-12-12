@@ -61,25 +61,25 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 {"queries": ["phone case"], "maxPagesPerQuery": 1, "maxResultsPerQuery": 30}
 ```
 
-**`aurelix/amazon-international-search`**: `searches` (string[]): Searches; `marketplace` (string): Amazon marketplace; `maxResultsPerSearch` (integer): Results per search; `sort` (string): Sort by; `includeSponsored` (boolean): Include sponsored results; `onlyNewProducts` (boolean): Only new products; `onlyChanges` (boolean): Only new items and changes; `residentialFallback` (boolean): Residential (paid add-on; REQUIRED for UK, Germany, Japan).
+**`aurelix/amazon-international-search`**: `searches` (string[]): Searches; `marketplace` (string): Amazon marketplace; `maxResultsPerSearch` (integer): Results per search; `sort` (string): Sort by; `includeSponsored` (boolean): Include sponsored results; `onlyNewProducts` (boolean): Only new products; `onlyChanges` (boolean): Only new items and changes.
 
 ```json
 {"searches": ["wireless earbuds"], "marketplace": "in", "maxResultsPerSearch": 50}
 ```
 
-**`aurelix/amazon-keyword-rank-tracker`**: `tracks` (string[]): Keywords and ASINs; `asins` (string[]): ASINs for every keyword (optional); `marketplace` (string): Amazon marketplace; `maxPages` (integer): Result pages to search; `samples` (integer): Visits per keyword; `onlyChanges` (boolean): Only changed positions; `residentialFallback` (boolean): Residential fallback (paid add-on).
+**`aurelix/amazon-keyword-rank-tracker`**: `tracks` (string[]): Keywords and ASINs; `asins` (string[]): ASINs for every keyword (optional); `marketplace` (string): Amazon marketplace; `maxPages` (integer): Result pages to search; `samples` (integer): Visits per keyword; `onlyChanges` (boolean): Only changed positions.
 
 ```json
 {"tracks": ["yoga mat | B07H9PDL2Y, B0DG3WYD54"], "marketplace": "com", "maxPages": 1, "samples": 3}
 ```
 
-**`aurelix/amazon-price-rank-tracker`**: `products` (string[]): ASINs or product links; `marketplace` (string): Marketplace for bare ASINs; `onlyChanges` (boolean): Only changed products; `fullPages` (boolean): Full pages over residential (paid add-on).
+**`aurelix/amazon-price-rank-tracker`**: `products` (string[]): ASINs or product links; `marketplace` (string): Marketplace for bare ASINs; `onlyChanges` (boolean): Only changed products.
 
 ```json
 {"products": ["B005EPRFKO", "https://www.amazon.com/dp/B07Z8G97PY"]}
 ```
 
-**`aurelix/amazon-product-details-scraper`**: `products` (string[]): ASINs or product links; `marketplace` (string): Marketplace for bare ASINs; `includeVariants` (boolean): Include variants; `maxVariantsPerProduct` (integer): Variants per product; `onlyChanges` (boolean): Only changed products; `watchFields` (string[]): Changes that count; `residentialFallback` (boolean): Residential fallback (paid add-on); `fullPage` (boolean): Always full pages (paid add-on).
+**`aurelix/amazon-product-details-scraper`**: `products` (string[]): ASINs or product links; `marketplace` (string): Marketplace for bare ASINs; `includeVariants` (boolean): Include variants; `maxVariantsPerProduct` (integer): Variants per product; `onlyChanges` (boolean): Only changed products; `watchFields` (string[]): Changes that count; `fullPage` (boolean): Always full pages (paid add-on).
 
 ```json
 {"products": ["B005EPRFKO", "https://www.amazon.com/dp/B07Z8G97PY"]}
@@ -91,7 +91,7 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 {"searches": ["coffee grinder"], "maxResultsPerSearch": 50}
 ```
 
-**`aurelix/amazon-seller-scraper`**: `sellers` (string[]): Sellers; `marketplace` (string): Marketplace for bare seller IDs; `includeProducts` (boolean): Include storefront products; `maxProductsPerSeller` (integer): Products per storefront; `onlyNewProducts` (boolean): Only new storefront products; `residentialFallback` (boolean): Residential fallback (paid add-on).
+**`aurelix/amazon-seller-scraper`**: `sellers` (string[]): Sellers; `marketplace` (string): Marketplace for bare seller IDs; `includeProducts` (boolean): Include storefront products; `maxProductsPerSeller` (integer): Products per storefront; `onlyNewProducts` (boolean): Only new storefront products.
 
 ```json
 {"sellers": ["A294P4X9EWVXLJ"], "marketplace": "com", "maxProductsPerSeller": 48}
@@ -126,12 +126,12 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 Listed prices on the Apify free plan; paid plans pay the same or less. Read the live price with `fetch-actor-details` before a large run, estimate results x price, and tell the user the estimate when it is over a few dollars.
 
 - `aurelix/aliexpress-product-search`: $0.0018 per product ($1.80 per 1,000); $0.003 start charge per run
-- `aurelix/amazon-international-search`: $0.0001 per amazon.in product ($0.10 per 1,000); $0.012 per residential page; $0.0003 per only new page; $0.02 start charge per run
-- `aurelix/amazon-keyword-rank-tracker`: $0.001 per results page ($1.00 per 1,000); $0.0006 per results page; $0.0002 per rank checked; $0.012 per residential page; $0.02 start charge per run
-- `aurelix/amazon-price-rank-tracker`: $0.0015 per product ($1.50 per 1,000); $0.0006 per product checked; $0.012 per residential page; $0.005 start charge per run
-- `aurelix/amazon-product-details-scraper`: $0.0015 per product ($1.50 per 1,000); $0.012 per residential page; $0.0006 per product checked; $0.005 start charge per run
-- `aurelix/amazon-product-search`: $0.0001 per product ($0.10 per 1,000); $0.012 per residential page; $0.0003 per only new page; $0.02 start charge per run; a price change is announced; read the current price first
-- `aurelix/amazon-seller-scraper`: $0.006 per seller ($6.00 per 1,000); $0.0001 per product result; $0.0005 per unknown seller checked; $0.0003 per only new page; $0.012 per residential page; $0.02 start charge per run
+- `aurelix/amazon-international-search`: $0.0001 per amazon.in product ($0.10 per 1,000); $0.0003 per only new page; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
+- `aurelix/amazon-keyword-rank-tracker`: $0.001 per results page ($1.00 per 1,000); $0.0006 per results page; $0.0002 per rank checked; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
+- `aurelix/amazon-price-rank-tracker`: $0.0015 per product ($1.50 per 1,000); $0.0006 per product checked; $0.005 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
+- `aurelix/amazon-product-details-scraper`: $0.0015 per product ($1.50 per 1,000); $0.0006 per product checked; $0.005 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
+- `aurelix/amazon-product-search`: $0.0001 per product ($0.10 per 1,000); $0.0003 per only new page; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`; a price change is announced; read the current price first
+- `aurelix/amazon-seller-scraper`: $0.006 per seller ($6.00 per 1,000); $0.0001 per product result; $0.0005 per unknown seller checked; $0.0003 per only new page; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
 - `aurelix/best-buy-canada-scraper`: $0.0009 per product ($0.90 per 1,000); $0.02 start charge per run
 - `aurelix/shopify-best-sellers-tracker`: $0.003 per row ($3.00 per 1,000); $0.015 per store summary; $0.003 start charge per run
 - `aurelix/shopify-products-scraper`: $0.0009 per product ($0.90 per 1,000); $0.008 start charge per run

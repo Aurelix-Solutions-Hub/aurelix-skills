@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Aurelix data skills for Apify Actors",
-    "version": "1.0.1"
+    "version": "1.0.3"
   },
   "plugins": [
     {
