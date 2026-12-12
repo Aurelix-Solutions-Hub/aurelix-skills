@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Aurelix data skills for Apify Actors",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "aurelix-data",
       "source": "./",
-      "description": "Google Maps leads, sports odds history, Amazon best sellers and ad libraries through Aurelix Actors on Apify."
+      "description": "89 Aurelix Actors on Apify: leads, sports odds, e-commerce, ad libraries, jobs, social media, reviews, transcripts, public records and web data."
     }
   ]
 }
