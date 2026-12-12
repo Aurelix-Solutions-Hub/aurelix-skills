@@ -1,0 +1,24 @@
+{
+  "name": "aurelix-data",
+  "displayName": "Aurelix Data",
+  "version": "1.0.0",
+  "description": "Skills that teach Claude to pull Google Maps business leads, sports results with bookmaker odds, Amazon best seller lists and public ad library data with Aurelix Actors on Apify, through Apify's hosted MCP server.",
+  "author": {
+    "name": "Aurelix",
+    "url": "https://apify.com/aurelix"
+  },
+  "homepage": "https://apify.com/aurelix",
+  "repository": "https://github.com/Aurelix-Solutions-Hub/aurelix-skills",
+  "license": "MIT",
+  "keywords": [
+    "apify",
+    "google-maps",
+    "leads",
+    "sports-odds",
+    "amazon",
+    "ad-library",
+    "data"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/Aurelix-Solutions-Hub/aurelix-skills/blob/main/PRIVACY.md"
+}
