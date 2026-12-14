@@ -1,10 +1,10 @@
 ---
 name: ecommerce-products
-description: "Get e-commerce product data - Amazon search results, product pages, sellers, keyword ranks and price history; AliExpress, Best Buy Canada and Vinted listings; every product of a Shopify store, store best sellers and Shopify App Store apps, through Aurelix Actors on Apify (AliExpress Scraper, Amazon International Scraper, Amazon Keyword Rank Tracker, Amazon Price Tracker, Amazon Product Details Scraper, Amazon Search Results Scraper, Amazon Seller Information Lookup, Best Buy Canada Scraper, Shopify Best Sellers Tracker, Shopify Product Export Scraper, Vinted Scraper). Use when the user asks for product prices, ranks or listings on Amazon (beyond best seller lists), AliExpress, Best Buy Canada, Vinted or Shopify stores, product research, or Shopify apps, as CSV or JSON."
+description: "Get e-commerce product data - Amazon search results, product pages, sellers, keyword ranks and price history; AliExpress, Best Buy Canada and Vinted listings; every product of a Shopify store, store best sellers and Shopify App Store apps, through Aurelix Actors on Apify (AliExpress Scraper, Amazon Brand Audit, Amazon International Scraper, Amazon Keyword Rank Tracker, Amazon Price Tracker, Amazon Product Details Scraper, Amazon Search Results Scraper, Amazon Seller Information Lookup, Best Buy Canada Scraper, Shopify Best Sellers Tracker, Shopify Product Export Scraper, Vinted Scraper). Use when the user asks for product prices, ranks or listings on Amazon (beyond best seller lists), AliExpress, Best Buy Canada, Vinted or Shopify stores, product research, or Shopify apps, as CSV or JSON."
 license: MIT
 metadata:
   author: Aurelix
-  apify-actors: aurelix/aliexpress-product-search aurelix/amazon-international-search aurelix/amazon-keyword-rank-tracker aurelix/amazon-price-rank-tracker aurelix/amazon-product-details-scraper aurelix/amazon-product-search aurelix/amazon-seller-scraper aurelix/best-buy-canada-scraper aurelix/shopify-best-sellers-tracker aurelix/shopify-products-scraper aurelix/vinted-scraper
+  apify-actors: aurelix/aliexpress-product-search aurelix/amazon-brand-audit aurelix/amazon-international-search aurelix/amazon-keyword-rank-tracker aurelix/amazon-price-rank-tracker aurelix/amazon-product-details-scraper aurelix/amazon-product-search aurelix/amazon-seller-scraper aurelix/best-buy-canada-scraper aurelix/shopify-best-sellers-tracker aurelix/shopify-products-scraper aurelix/vinted-scraper
 ---
 
 # E-commerce products
@@ -14,16 +14,17 @@ Amazon search, product pages, sellers and ranks; AliExpress, Best Buy Canada, Vi
 ## Example prompts
 
 - "Search AliExpress for posture corrector sorted by most orders and give me the top 30 with price, rating and units sold in a table"
+- "Audit the Hamilton Beach brand on amazon.com: for its top 20 ASINs, who holds the buy box and which listings have fewer than 7 images?"
 - "Search amazon.de for "kaffeemühle" and list the first 50 results with price in euros, rating and review count"
 - "Where does ASIN B09FT58QQP rank on Amazon.com for "wireless earbuds" today, organic and sponsored?"
 - "Check the Amazon.com price, deal, coupon and Best Sellers Rank of ASIN B005EPRFKO and tell me what changed since yesterday"
-- "Get the Amazon.com product details for ASIN B005EPRFKO: price, list price, buy-box seller, stock, rating and Best Sellers Rank"
 
 ## Pick the Actor
 
 | Actor | What it returns | Main input | Price |
 |---|---|---|---|
 | `aurelix/aliexpress-product-search` | AliExpress search results by keyword: price, discount, rating, units sold, ship-from country and sponsored flag | `queries`, `maxPagesPerQuery`, `maxResultsPerQuery` | $0.0018 per product |
+| `aurelix/amazon-brand-audit` | Amazon brand audit: every ASIN's rank, buy box, offers, reviews and listing gaps, plus a brand summary | `brand`, `marketplace`, `maxAsins` | $0.01 per ASIN |
 | `aurelix/amazon-international-search` | Amazon search results on amazon.in, .de, .co.jp and .co.uk: position, ASIN, local price, rating, reviews and sponsored flag | `searches`, `marketplace`, `maxResultsPerSearch` | $0.0001 per amazon.in product |
 | `aurelix/amazon-keyword-rank-tracker` | Where your ASINs rank in Amazon search for your keywords, organic and sponsored, with real moves since your last run | `tracks`, `asins`, `marketplace` | $0.001 per results page |
 | `aurelix/amazon-price-rank-tracker` | Amazon price and Best Sellers Rank per ASIN, with the previous check and history on every row | `products`, `marketplace`, `onlyChanges` | $0.0015 per product |
@@ -59,6 +60,12 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 
 ```json
 {"queries": ["phone case"], "maxPagesPerQuery": 1, "maxResultsPerQuery": 30}
+```
+
+**`aurelix/amazon-brand-audit`**: `brand` (string): Brand name; `marketplace` (string): Marketplace; `maxAsins` (integer): ASINs from the brand search; `checkSponsored` (boolean): Check sponsored results on the brand search; `minImages` (integer): Images for a complete listing; `asins` (string[]): ASINs or product links (optional); `trackingName` (string): Tracking name (optional).
+
+```json
+{"brand": "Hamilton Beach", "maxAsins": 4}
 ```
 
 **`aurelix/amazon-international-search`**: `searches` (string[]): Searches; `marketplace` (string): Amazon marketplace; `maxResultsPerSearch` (integer): Results per search; `sort` (string): Sort by; `includeSponsored` (boolean): Include sponsored results; `onlyNewProducts` (boolean): Only new products; `onlyChanges` (boolean): Only new items and changes.
@@ -126,6 +133,7 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 Listed prices on the Apify free plan; paid plans pay the same or less. Read the live price with `fetch-actor-details` before a large run, estimate results x price, and tell the user the estimate when it is over a few dollars.
 
 - `aurelix/aliexpress-product-search`: $0.0018 per product ($1.80 per 1,000); $0.003 start charge per run
+- `aurelix/amazon-brand-audit`: $0.01 per ASIN ($10.00 per 1,000); $0.02 per brand summary; $0.002 per asin checked; $0.01 start charge per run
 - `aurelix/amazon-international-search`: $0.0001 per amazon.in product ($0.10 per 1,000); $0.0003 per only new page; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
 - `aurelix/amazon-keyword-rank-tracker`: $0.001 per results page ($1.00 per 1,000); $0.0006 per results page; $0.0002 per rank checked; $0.02 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
 - `aurelix/amazon-price-rank-tracker`: $0.0015 per product ($1.50 per 1,000); $0.0006 per product checked; $0.005 start charge per run; some sources add a small per-page fee, listed by `fetch-actor-details`
@@ -140,6 +148,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 ## Output fields
 
 - `aurelix/aliexpress-product-search`: `query`, `page`, `position`, `product_id`, `title`, `product_url`, `image_url`, `images`, `price`, `original_price`, `discount_pct`, `currency`, `deal`, `rating`, `sold_text`, `sold_count`, `listed_date`, `ship_from`, `sponsored`, `ship_to`, `source_url`, `scraped_at`, `new_since_last_run`, `previous_price`
+- `aurelix/amazon-brand-audit`: `rowType`, `asin`, `requestedAsin`, `parentAsin`, `marketplace`, `url`, `source`, `brand`, `title`, `price`, `currency`, `listPrice`, `inStock`, `availability`, `bsr`, `bsrCategory`, `bestSellersRank`, `buyBoxSeller`, `buyBoxSellerId`, `buyBoxOwner`, `offerCount`, `offerCountLabel`, `rating`, `reviewCount`
 - `aurelix/amazon-international-search`: `search_keyword`, `search_url`, `marketplace`, `total_results_text`, `asin`, `title`, `product_url`, `image_url`, `price`, `price_text`, `list_price`, `currency`, `rating`, `reviews_count`, `prime_eligible`, `sponsored`, `badges`, `bought_past_month`, `page`, `position`, `organic_position`, `new_entry`, `previous_price`, `price_change`
 - `aurelix/amazon-keyword-rank-tracker`: `keyword`, `asin`, `marketplace`, `search_url`, `found`, `organic_position`, `organic_position_best`, `organic_position_worst`, `organic_page`, `organic_positions`, `samples`, `sponsored_position`, `sponsored_page`, `overall_position`, `pages_checked`, `not_found_note`, `previous_organic_position`, `previous_organic_range`, `organic_change`, `previous_sponsored_position`, `sponsored_change`, `changed`, `first_check`, `title`
 - `aurelix/amazon-price-rank-tracker`: `asin`, `requestedAsin`, `marketplace`, `url`, `title`, `price`, `listPrice`, `currency`, `savingsPercent`, `deal`, `dealBadge`, `coupon`, `hasCoupon`, `availability`, `inStock`, `rank`, `rankCategory`, `bestSellersRank`, `rankFromThisCheck`, `rankSeenAt`, `rating`, `reviewCount`, `changeType`, `changedFields`

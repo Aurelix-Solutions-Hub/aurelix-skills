@@ -1,8 +1,8 @@
 {
   "name": "aurelix-data",
   "displayName": "Aurelix Data",
-  "version": "1.0.3",
-  "description": "Skills that teach Claude to pull public web data with 89 Aurelix Actors on Apify - local business and B2B leads, sports odds, Amazon and e-commerce products, ad libraries, jobs, social media, reviews, transcripts, public records, news and web pages for AI - through Apify's hosted MCP server.",
+  "version": "1.0.5",
+  "description": "Skills that teach Claude to pull public web data with 93 Aurelix Actors on Apify - local business and B2B leads, sports odds, Amazon and e-commerce products, ad libraries, jobs, social media, reviews, transcripts, public records, news and web pages for AI - with Apify's MCP server or CLI.",
   "author": {
     "name": "Aurelix",
     "url": "https://apify.com/aurelix"

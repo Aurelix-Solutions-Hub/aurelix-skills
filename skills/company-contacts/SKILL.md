@@ -1,10 +1,10 @@
 ---
 name: company-contacts
-description: "Find company contacts and B2B leads from public sources - published emails, phones and social pages from company websites, founders and managers from team pages, tech stacks, newly funded and newly incorporated companies, carriers, healthcare providers and trademark applicants, through Aurelix Actors on Apify (Companies House Scraper, Website Contact Finder, Decision Maker Finder, FMCSA API, Newly Funded Companies Hiring, NPI Lookup, Recently Funded Companies, Tech Stack API, USPTO Trademark Leads). Use when the user has a list of company websites to enrich, wants decision makers at companies, needs leads from public registries (SEC filings, Companies House, FMCSA, NPI, USPTO), or wants which tools a site runs, as CSV or JSON."
+description: "Find company contacts and B2B leads from public sources - published emails, phones and social pages from company websites, founders and managers from team pages, tech stacks, newly funded and newly incorporated companies, carriers, healthcare providers and trademark applicants, through Aurelix Actors on Apify (Companies House Scraper, Website Contact Finder, Decision Maker Finder, FMCSA API, Newly Funded Companies Hiring, New Business Registrations, NPI Lookup, Recently Funded Companies, Tech Stack API, USPTO Trademark Leads). Use when the user has a list of company websites to enrich, wants decision makers at companies, needs leads from public registries (SEC filings, Companies House, FMCSA, NPI, USPTO), or wants which tools a site runs, as CSV or JSON."
 license: MIT
 metadata:
   author: Aurelix
-  apify-actors: aurelix/companies-house-scraper aurelix/contact-details-scraper aurelix/decision-maker-finder aurelix/fmcsa-carrier-api aurelix/funded-companies-hiring aurelix/npi-registry-search aurelix/recently-funded-companies aurelix/tech-stack-detector aurelix/uspto-pro-se-trademark-leads
+  apify-actors: aurelix/companies-house-scraper aurelix/contact-details-scraper aurelix/decision-maker-finder aurelix/fmcsa-carrier-api aurelix/funded-companies-hiring aurelix/new-business-registrations aurelix/npi-registry-search aurelix/recently-funded-companies aurelix/tech-stack-detector aurelix/uspto-pro-se-trademark-leads
 ---
 
 # Company contacts and B2B leads
@@ -28,6 +28,7 @@ Company emails, phones, decision makers and tech stacks, plus leads from public 
 | `aurelix/decision-maker-finder` | Founders, CEOs, VPs and department heads from company team pages, with title, seniority and function | `domains`, `seniorities`, `functions` | $0.0009 per decision-maker |
 | `aurelix/fmcsa-carrier-api` | FMCSA carriers by DOT, MC or name, plus new-authority leads: contacts, fleet, cargo, insurance, out of service | `dotNumbers`, `mcNumbers`, `companyNames` | $0.001 per record |
 | `aurelix/funded-companies-hiring` | Companies that just raised money (SEC Form D), with their open roles and business contacts, with an only-new mode | `daysBack`, `maxResults`, `hiringOnly` | $0.02 per hiring company |
+| `aurelix/new-business-registrations` | Newly formed LLCs and corporations from the official Colorado, Connecticut and New York registries, with registered agent and the Connecticut business email | `states`, `daysBack`, `entityTypes` | $0.002 per company |
 | `aurelix/npi-registry-search` | NPI registry lookup over the official CMS NPPES API: organizations and providers by taxonomy, name, place or NPI number | `taxonomy`, `states`, `providerType` | $0.001 per provider |
 | `aurelix/recently-funded-companies` | US companies that just filed an SEC Form D: amount raised, industry, state, executives, confirmed website | `daysBack`, `maxResults`, `excludePooledFunds` | $0.005 per filing |
 | `aurelix/tech-stack-detector` | CMS, e-commerce platform, analytics, ad pixels, chat, CDN and email provider for each domain you enter | `domains` | $0.0015 per domain |
@@ -83,6 +84,12 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 {"daysBack": 14, "maxResults": 2}
 ```
 
+**`aurelix/new-business-registrations`**: `states` (string[]): States; `daysBack` (integer): Formed in the last N days; `entityTypes` (string[]): Entity types; `domesticOnly` (boolean): Only companies formed in that state; `cities` (string[]): Cities; `zipCodes` (string[]): ZIP codes or ZIP prefixes; `onlyWithEmail` (boolean): Only with a business email (Connecticut); `maxResultsPerState` (integer): Max results per state.
+
+```json
+{"states": ["co", "ct", "ny"], "daysBack": 14, "maxResultsPerState": 10}
+```
+
 **`aurelix/npi-registry-search`**: `taxonomy` (string): Taxonomy (specialty or provider type); `states` (string[]): States; `providerType` (string): Provider type; `npiNumbers` (string[]): NPI numbers; `deepSearch` (boolean): Go past the 1,200-result limit; `maxResults` (integer): Maximum providers; `incremental` (boolean): Only providers not returned before; `organizationName` (string): Organization name.
 
 ```json
@@ -116,6 +123,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 - `aurelix/decision-maker-finder`: $0.0009 per decision-maker ($0.90 per 1,000); $0.015 start charge per run; a price change is announced; read the current price first
 - `aurelix/fmcsa-carrier-api`: $0.001 per record ($1.00 per 1,000); $0.002 start charge per run
 - `aurelix/funded-companies-hiring`: $0.02 per hiring company ($20.00 per 1,000); $0.01 per contact result; $0.021 start charge per run
+- `aurelix/new-business-registrations`: $0.002 per company ($2.00 per 1,000); $0.01 start charge per run
 - `aurelix/npi-registry-search`: $0.001 per provider ($1.00 per 1,000); $0.003 start charge per run
 - `aurelix/recently-funded-companies`: $0.005 per filing ($5.00 per 1,000); $0.015 per contact result; $0.0046 start charge per run
 - `aurelix/tech-stack-detector`: $0.0015 per domain ($1.50 per 1,000); $0.002 start charge per run
@@ -128,6 +136,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 - `aurelix/decision-maker-finder`: `name`, `title`, `seniority`, `function`, `work_email`, `work_phone`, `linkedin_url`, `twitter_url`, `company_name`, `domain`, `website`, `company_linkedin_url`, `source_url`, `scraped_at`
 - `aurelix/fmcsa-carrier-api`: `search`, `search_type`, `dot_number`, `legal_name`, `dba_name`, `docket_numbers`, `status`, `entity_types`, `carrier_operation`, `classification`, `registered_date`, `mcs150_date`, `mcs150_mileage`, `mcs150_mileage_year`, `physical_address`, `physical_street`, `physical_city`, `physical_state`, `physical_zip`, `physical_country`, `mailing_address`, `phone`, `cell_phone`, `fax`
 - `aurelix/funded-companies-hiring`: `alert_type`, `summary`, `company_name`, `cik`, `entity_type`, `year_of_incorporation`, `street`, `city`, `state`, `state_name`, `zip_code`, `phone`, `industry_group`, `sector`, `accession_number`, `form_type`, `filing_date`, `filing_url`, `date_of_first_sale`, `total_offering_amount`, `total_amount_sold`, `total_remaining`, `investors_count`, `securities_offered`
+- `aurelix/new-business-registrations`: `lead_key`, `registry`, `registry_state`, `entity_id`, `entity_name`, `assumed_name`, `entity_type`, `entity_kind`, `domestic_or_foreign`, `formation_jurisdiction`, `status`, `formation_date`, `effective_date`, `filing_document`, `address`, `city`, `address_state`, `zip_code`, `country`, `address_type`, `county`, `mailing_address`, `registered_agent_name`, `registered_agent_address`
 - `aurelix/npi-registry-search`: `npi`, `entity_type`, `name`, `organization_name`, `first_name`, `middle_name`, `last_name`, `credential`, `other_names`, `status`, `primary_taxonomy`, `primary_taxonomy_code`, `taxonomies`, `practice_address`, `mailing_address`, `authorized_official_name`, `authorized_official_title`, `other_identifiers`, `enumeration_date`, `last_updated`, `deactivation_date`, `reactivation_date`, `registry_url`, `source`
 - `aurelix/recently-funded-companies`: `accession_number`, `form_type`, `is_amendment`, `previous_accession_number`, `filing_date`, `company_name`, `cik`, `entity_type`, `jurisdiction_of_incorporation`, `year_of_incorporation`, `incorporated_within_5_years`, `street`, `city`, `state`, `state_name`, `zip_code`, `phone`, `industry_group`, `sector`, `investment_fund_type`, `is_pooled_fund`, `revenue_range`, `net_asset_value_range`, `federal_exemptions`
 - `aurelix/tech-stack-detector`: `domain`, `url`, `http_status`, `title`, `technologies`, `cms`, `ecommerce`, `analytics`, `advertising`, `tag_manager`, `chat`, `crm_marketing`, `payments`, `consent`, `framework`, `backend`, `web_server`, `cdn_hosting`, `email_security`, `email_sender`, `dns_provider`, `email_provider`, `mx`, `spf`

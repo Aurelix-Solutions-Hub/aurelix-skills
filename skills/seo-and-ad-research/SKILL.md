@@ -1,10 +1,10 @@
 ---
 name: seo-and-ad-research
-description: "Research search and advertising - autocomplete keyword ideas, site SEO audits with broken links, Google Maps rank on a geo-grid, archive.org snapshot history, TikTok Creative Center top ads and per-company reports of new ads and page changes, through Aurelix Actors on Apify (Competitor Tracker, Google Autocomplete API, Google Maps Rank Tracker, Broken Link Crawler & SEO Audit, TikTok Creative Center API, Wayback Machine Snapshots). Use when the user wants keyword ideas, an SEO audit, local rank checks, how a page looked in the past, top performing TikTok ads, or what a company changed in its ads and pages, as CSV or JSON."
+description: "Research search and advertising - autocomplete keyword ideas, site SEO audits with broken links, Google Maps rank on a geo-grid, archive.org snapshot history, TikTok Creative Center top ads and per-company reports of new ads and page changes, through Aurelix Actors on Apify (Competitor Ads Checker, Competitor Tracker, Google Autocomplete API, Google Maps Rank Tracker, Broken Link Crawler & SEO Audit, TikTok Creative Center API, Wayback Machine Snapshots). Use when the user wants keyword ideas, an SEO audit, local rank checks, how a page looked in the past, top performing TikTok ads, or what a company changed in its ads and pages, as CSV or JSON."
 license: MIT
 metadata:
   author: Aurelix
-  apify-actors: aurelix/competitor-watch aurelix/google-autocomplete-scraper aurelix/google-maps-rank-tracker aurelix/seo-audit-crawler aurelix/tiktok-creative-center-scraper aurelix/wayback-snapshot-history
+  apify-actors: aurelix/competitor-ads-checker aurelix/competitor-watch aurelix/google-autocomplete-scraper aurelix/google-maps-rank-tracker aurelix/seo-audit-crawler aurelix/tiktok-creative-center-scraper aurelix/wayback-snapshot-history
 ---
 
 # SEO and ad research
@@ -13,16 +13,17 @@ Keyword ideas, SEO audits, local rank grids, archive history and ad research, on
 
 ## Example prompts
 
+- "Check whether allbirds.com, glossier.com and Gymshark run ads now, and give me a table of active and total ads per ad library"
 - "Check my competitors allbirds.com and glossier.com with the state key my-competitors and tell me what is new since last time: new ads, page changes, new products and price changes."
 - "Give me every Google autocomplete suggestion for coffee maker in the US, grouped by question, commercial and comparison intent"
 - "Where does Bond Street Dental rank on Google Maps for 'dentist' across a 5x5 grid of downtown Toronto?"
 - "Run an SEO audit of https://books.toscrape.com, up to 100 pages, and list the top issues with the pages affected"
-- "Show me the 20 TikTok top ads with the most likes in the US over the last 7 days, with brand, CTR and budget level"
 
 ## Pick the Actor
 
 | Actor | What it returns | Main input | Price |
 |---|---|---|---|
+| `aurelix/competitor-ads-checker` | One profile per brand: runs ads yes/no, active and total ads, first and last seen, landing domains, formats and regions | `brands`, `maxBrands`, `libraries` | $0.02 per brand profile |
 | `aurelix/competitor-watch` | One report per competitor with only what is new: Meta, TikTok and Google ads, page changes, Shopify products and prices, jobs | `competitors`, `sources`, `watchPaths` | $0.03 per competitor check |
 | `aurelix/google-autocomplete-scraper` | Expands seed keywords into hundreds of real Google and YouTube autocomplete phrases, tagged by search intent | `keywords`, `sources`, `expansions` | $0.00045 per keyword |
 | `aurelix/google-maps-rank-tracker` | Your Google Maps rank at every point of a geo-grid, with the top 3 businesses there and change since your last run | `business`, `keywords`, `centre` | $0.001 per grid point |
@@ -36,19 +37,25 @@ Read the live input schema and price first, then run, then read the dataset.
 
 **Apify MCP server** (`https://mcp.apify.com`):
 
-1. `fetch-actor-details` with `actor: "aurelix/competitor-watch"` (input schema and live price)
-2. `call-actor` with `actor: "aurelix/competitor-watch"` and the input
+1. `fetch-actor-details` with `actor: "aurelix/competitor-ads-checker"` (input schema and live price)
+2. `call-actor` with `actor: "aurelix/competitor-ads-checker"` and the input
 3. `get-dataset-items` with the run's `datasetId`; a long run can outlast the call wait, so poll it with `get-actor-run`
 
 **Apify CLI** (`apify login` or `APIFY_TOKEN` set):
 
 ```bash
-apify actors info aurelix/competitor-watch --input --json 2>/dev/null
-apify actors call aurelix/competitor-watch --input-file input.json --json 2>/dev/null
+apify actors info aurelix/competitor-ads-checker --input --json 2>/dev/null
+apify actors call aurelix/competitor-ads-checker --input-file input.json --json 2>/dev/null
 apify datasets get-items DATASET_ID --format json 2>/dev/null
 ```
 
 ## Input
+
+**`aurelix/competitor-ads-checker`**: `brands` (string[]): Brands, domains or advertiser names; `maxBrands` (integer): Max brands; `libraries` (string[]): Ad libraries; `country` (string): Country; `tiktokCountry` (string): TikTok country; `includeAds` (boolean): Add ad rows; `maxAdsPerBrand` (integer): Max ad rows per brand and library; `incremental` (boolean): Only new brands since last run.
+
+```json
+{"brands": ["allbirds.com"], "libraries": ["google", "meta"]}
+```
 
 **`aurelix/competitor-watch`**: `competitors` (array): Competitors (domains); `sources` (string[]): What to track; `watchPaths` (string[]): Pages to track (paths on each competitor's site); `metaCountry` (string): Meta ads country; `tiktokCountry` (string): TikTok ads country; `googleCountry` (string): Google ads country; `maxAdsPerCompetitor` (integer): Max ads read per competitor and ad library; `maxProductsPerCompetitor` (integer): Max Shopify products per competitor.
 
@@ -90,6 +97,7 @@ apify datasets get-items DATASET_ID --format json 2>/dev/null
 
 Listed prices on the Apify free plan; paid plans pay the same or less. Read the live price with `fetch-actor-details` before a large run, estimate results x price, and tell the user the estimate when it is over a few dollars.
 
+- `aurelix/competitor-ads-checker`: $0.02 per brand profile ($20.00 per 1,000); $0.02 per tiktok check; $0.001 per ad row; $0.015 start charge per run
 - `aurelix/competitor-watch`: $0.03 per competitor check ($30.00 per 1,000); $0.001 per new item; $0.014 start charge per run
 - `aurelix/google-autocomplete-scraper`: $0.00045 per keyword ($0.45 per 1,000); $0.004 start charge per run
 - `aurelix/google-maps-rank-tracker`: $0.001 per grid point ($1.00 per 1,000); $0.01 start charge per run
@@ -99,6 +107,7 @@ Listed prices on the Apify free plan; paid plans pay the same or less. Read the 
 
 ## Output fields
 
+- `aurelix/competitor-ads-checker`: `record_type`, `brand`, `domain`, `input`, `runs_ads`, `advertising_on`, `active_ads`, `total_ads`, `first_seen`, `last_seen`, `landing_domains`, `formats`, `regions`, `google_status`, `google_matched_by`, `google_advertisers`, `google_active_ads`, `google_total_ads`, `google_ads_read`, `google_first_seen`, `google_last_seen`, `google_formats`, `google_regions`, `google_platforms`
 - `aurelix/competitor-watch`: `record_type`, `state_key`, `competitor`, `competitor_key`, `domain`, `status`, `baseline`, `summary`, `new_items_total`, `new_meta_ads`, `new_tiktok_ads`, `new_google_ads`, `pages_changed`, `new_products`, `price_changes`, `new_jobs`, `price_moves`, `highlights`, `tracking`, `sources`, `note`, `previous_check_at`, `checked_at`, `source_url`
 - `aurelix/google-autocomplete-scraper`: `keyword`, `seed`, `source`, `country`, `language`, `modifier`, `query`, `position`, `depth`, `intents`, `word_count`, `source_url`, `scraped_at`
 - `aurelix/google-maps-rank-tracker`: `row_type`, `keyword`, `business_name`, `business_place_id`, `grid_size`, `spacing_km`, `zoom`, `centre_latitude`, `centre_longitude`, `grid_row`, `grid_col`, `latitude`, `longitude`, `distance_km`, `rank`, `rank_label`, `in_top_3`, `in_top_10`, `results_count`, `business_rating`, `business_review_count`, `top_3`, `maps_url`, `source_url`

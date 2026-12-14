@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Aurelix data skills for Apify Actors",
-    "version": "1.0.3"
+    "version": "1.0.5"
   },
   "plugins": [
     {
       "name": "aurelix-data",
       "source": "./",
-      "description": "89 Aurelix Actors on Apify: leads, sports odds, e-commerce, ad libraries, jobs, social media, reviews, transcripts, public records and web data."
+      "description": "93 Aurelix Actors on Apify: leads, sports odds, e-commerce, ad libraries, jobs, social media, reviews, transcripts, public records and web data."
     }
   ]
 }
